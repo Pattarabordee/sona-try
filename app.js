@@ -93,7 +93,7 @@ const loadHome = async () => {
   if (!branch(F.branch)) F.branch = prev?.branch ?? H.branches[0].id;
   if (!open.some(s => s.id === F.service)) F.service = (open.find(s => s.id === prev?.service) ?? open[0]).id;
   F.addons = F.addons.filter(id => sold(service(F.service)).some(a => a.id === id));
-  F.name ||= H.name; F.phone ||= prev ? shownPhone(prev.phone) : '';
+  F.name ||= H.name; F.phone ||= prev ? shownPhone(prev.phone) : window.SONA.phone ?? ''; // a made-up one in the try-out
   if (F.day < H.today || F.day > addDays(H.today, 6)) { F.day = H.today; F.start = null; }
   return true;
 };

@@ -37,16 +37,16 @@ button:disabled{opacity:.5}
     <p class="muted">ทุกเครื่องที่เปิดลิงก์นี้ใช้ร้านจำลองร้านเดียวกัน<br>กรุณาใช้ชื่อและเบอร์สมมติ ไม่ใช่ของลูกค้าจริง</p></div>
   <div class="warn" id="bad" role="alert" hidden></div>
   <div id="in" hidden>
-    <div class="warn" id="closed" hidden><p style="margin-bottom:8px">ตอนนี้อยู่นอกเวลาเปิดร้าน คิวของวันนี้จึงจองไม่ได้ เปิดร้านจำลองตลอดเวลาเพื่อลองต่อได้</p><button class="main" data-always="true">เปิดร้านจำลอง 24 ชั่วโมง</button></div>
+    <div class="warn" id="closed" hidden><p style="margin-bottom:8px">ตอนนี้เลยเวลารับคิวของวันนี้แล้ว เปิดร้านจำลองตลอดเวลาเพื่อลองต่อได้</p><button class="main" data-always="true">เปิดร้านจำลอง 24 ชั่วโมง</button></div>
     <section><h2>เลือกหน้าที่อยากลอง</h2><div class="go">
       <a href="book.html"><b>ลูกค้าจองคิว</b><span>เปิดบนมือถือ</span></a>
       <a href="chat.html"><b>แชท LINE ของลูกค้า</b><span>ข้อความยืนยัน เตือนนัด และส่งสลิป</span></a>
-      <a href="counter.html?as=s62"><b>iPad สุขุมวิท 62/1</b><span>เปิดบน iPad หรือคอม</span></a>
-      <a href="counter.html?as=fi"><b>iPad แฟชั่นไอซ์แลนด์</b><span>เปิดบน iPad หรือคอม</span></a>
+      <a href="counter.html?as=s62"><b>iPad สุขุมวิท 62/1</b><span>เปิดบน iPad แนวนอน หรือคอม</span></a>
+      <a href="counter.html?as=fi"><b>iPad แฟชั่นไอซ์แลนด์</b><span>เปิดบน iPad แนวนอน หรือคอม</span></a>
       <a href="owner.html?as=owner"><b>เจ้าของร้าน</b><span>ยอดขาย เมนู พนักงาน และตั้งค่า</span></a></div></section>
     <section class="box"><h2>ลองตามนี้จะเห็นครบทั้งระบบ</h2><ol>
       <li>มือถือ: จองคิววันนี้ แล้วเปิดแชท LINE ดูข้อความยืนยัน</li>
-      <li>iPad สาขาเดียวกัน: เห็นคิวเข้ามา กดเริ่มบริการ เลือกช่าง</li>
+      <li>iPad สาขาเดียวกัน: เห็นคิวเข้ามา กด "เริ่มทำ" แล้วเลือกช่าง</li>
       <li>มือถือ: ในแชท LINE กด "ส่งรูปสลิป" เลือกรูปไหนก็ได้ ระบบทดลองจะนับเป็นสลิปที่ถูกต้อง</li>
       <li>iPad: คิวปิดเอง มีเสียง และขึ้นยอดเงินโอน</li>
       <li>เจ้าของร้าน: ดูยอดวันนี้ แล้วลองแก้ราคาหรือตารางช่าง</li></ol></section>
@@ -62,9 +62,9 @@ const { api, devToken, code, newCustomer } = window.SONA, $ = s => document.quer
 const shop = async body => {
   const res = await fetch(api + '/try/shop', { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + devToken, ...(body && { 'content-type': 'application/json' }) }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw new Error(res.status);
-  const { always, closed } = await res.json();
-  $('#in').hidden = false; $('#bad').hidden = true; $('#closed').hidden = !closed;
-  $('#hours').textContent = always ? 'ร้านจำลองเปิดตลอด 24 ชั่วโมง' : 'ร้านจำลองเปิดตามเวลาจริงของแต่ละสาขา';
+  const { always, late } = await res.json();
+  $('#in').hidden = false; $('#bad').hidden = true; $('#closed').hidden = !late || always;
+  $('#hours').textContent = always ? 'ร้านจำลองเปิดตลอด 24 ชั่วโมง' + (late ? ' คิวของวันนี้หมดแล้ว จองของพรุ่งนี้ได้' : '') : 'ร้านจำลองเปิดตามเวลาจริงของแต่ละสาขา';
   $('#toggle').textContent = always ? 'กลับไปใช้เวลาเปิดร้านจริง' : 'เปิดร้านจำลอง 24 ชั่วโมง'; $('#toggle').dataset.always = !always;
 };
 const bad = e => { $('#bad').hidden = false; $('#bad').textContent = !code || e.message === '401' ? 'กรุณาเปิดจากลิงก์ทดลองที่ได้รับทั้งลิงก์ ลิงก์นี้ยังไม่มีรหัสหรือรหัสไม่ถูกต้อง' : 'เชื่อมต่อระบบไม่ได้ กรุณาลองเปิดใหม่อีกครั้ง'; };
