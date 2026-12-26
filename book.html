@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>จองคิว · sōna hair wash</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Cinzel:wght@500;600&family=Playfair+Display:wght@600;700&family=Prompt:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><!-- print: the page never waits for the font server -->
+<style>
+:root{--bg:#ECE7DE;--paper:#F8F5EF;--ink:#3B3A30;--muted:#6B6457;--olive:#7D7F66;--olive-d:#4F4E3D;--gold:#8A7F6C;--line:#D9D0C2;--ok:#5F7F52;--bad:#A5473D;
+  --serif:"Playfair Display",Georgia,serif;--caps:"Cinzel",serif;--head:"Prompt","IBM Plex Sans Thai",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans Thai",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--olive-d);margin:0}
+:focus-visible{outline:3px solid #34506B;outline-offset:2px}
+#app{max-width:480px;min-height:100dvh;margin:0 auto;background:var(--paper)}
+h1{margin:0;font:600 20px var(--head)}
+h2{margin:0 0 6px;font:600 14.5px var(--head);display:flex;justify-content:space-between;align-items:center;gap:8px}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.leaf{position:absolute;width:74px;height:74px;color:var(--olive);opacity:.75;pointer-events:none;left:-6px;top:-4px}
+.leaf.r{left:auto;right:-6px;transform:scaleX(-1)}
+header{background:linear-gradient(180deg,#F8F5EF,#F1ECE3);padding:16px 16px 12px;text-align:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+header .logo{font:600 34px/1 "Cormorant Garamond",serif;letter-spacing:.1em}
+header .tag{font:12px "Cormorant Garamond",serif;color:var(--muted);letter-spacing:.06em}
+header button{position:absolute;top:8px;z-index:2;border:1px solid var(--line);background:#F8F5EFE6;border-radius:99px;padding:2px 12px;min-height:44px;font-size:13px;color:var(--olive-d)}
+header .left{left:8px}
+header .right{right:8px}
+main{padding:14px 16px 30px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:4px 12px}
+.tagpill{display:inline-block;background:#6F6553;color:#fff;font:600 12px var(--caps);letter-spacing:.12em;border-radius:99px;padding:2px 12px}
+.brs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.brs button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;text-align:left}
+.brs [aria-pressed=true]{border-color:var(--olive-d);background:#F4F1E6;box-shadow:inset 0 0 0 1px var(--olive-d)}
+.svcs{display:grid;gap:8px}
+.svc{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:#FBF9F5;width:100%;text-align:left}
+.svc[aria-pressed=true]{border-color:var(--olive-d);background:#F1EEE4;box-shadow:inset 0 0 0 1px var(--olive-d)}
+.svc .ic{width:44px;height:44px;border-radius:50%;background:var(--olive-d);color:#F8F5EF;display:grid;place-items:center;flex:none}
+.svc .ic svg{width:22px;height:22px}
+.svc .tx{flex:1;min-width:0}
+.svc .nm{font:600 16px var(--head)}
+.p{font:700 24px/1 var(--serif);font-variant-numeric:lining-nums;white-space:nowrap}
+.svc .p{padding-left:12px;border-left:1px solid var(--line);line-height:1.6}
+.add{display:flex;align-items:center;gap:10px;min-height:44px}
+.add .lead{flex:1;min-width:12px;border-bottom:1.5px dotted #B9AF9F;transform:translateY(4px)}
+.add .r{font:700 16px var(--serif);font-variant-numeric:lining-nums;white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.days button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 0;font-size:13px;min-height:52px}
+.days [aria-pressed=true]{background:var(--olive-d);color:#fff;border-color:var(--olive-d)}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.slots button{border:1px solid var(--line);background:#fff;border-radius:8px;min-height:44px;padding:0}
+.slots [aria-pressed=true]{background:#6F6553;color:#fff;border-color:#6F6553;font-weight:600}
+.slots button:disabled{background:#EFEAE2;color:#8B8272;text-decoration:line-through;cursor:not-allowed}
+#times{min-height:120px;display:grid;gap:6px;align-content:start}
+.field{display:grid;gap:4px;font-size:13px}
+.field input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;background:#fff;min-width:0;font-size:16px}
+.pts{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#FBF9F5}
+.pts .star{width:40px;height:40px;border-radius:50%;background:var(--olive-d);color:#F8F5EF;display:grid;place-items:center;flex:none}
+.pts .dots{letter-spacing:2px;font-size:12px}
+.care{padding:10px 12px}.care .add{gap:12px}
+textarea{font:inherit;font-size:16px;color:inherit;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;resize:vertical}
+.warn{background:#FBEBDD;border:1px solid #EDC8A6;color:#7A4520;border-radius:12px;padding:10px 12px;font-size:14px}
+.sum{background:#F4F1E6;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.primary{background:var(--olive-d);color:#fff;border:0;border-radius:99px;min-height:48px;padding:11px 16px;width:100%;font-weight:600}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.ghost{background:transparent;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:9px 14px;width:100%}
+.ghost:disabled{color:var(--muted);cursor:not-allowed}
+.ticket{border:1.5px dashed var(--gold);border-radius:14px;padding:14px;background:#fff;display:grid;gap:4px}
+.ticket .code{font:700 28px var(--serif);font-variant-numeric:lining-nums;letter-spacing:.04em;color:var(--olive-d)}
+.ticket .ghost{margin-top:8px}
+.done{text-align:center}
+.tick{font-size:40px;line-height:1.2;color:var(--ok)}
+.pill{padding:1px 10px;border-radius:99px;font:12.5px "IBM Plex Sans Thai",sans-serif;background:#ECE8E0;color:#5F584A}
+.booked{background:#E3EAF2;color:#34506B}.inprog{background:#E6EEDC;color:#3F5B32}.awaitpay{background:#F5E8CF;color:#7A5418}.noshow,.cancelled{background:#F4DEDB;color:#8B3B33}
+dialog{border:0;border-radius:16px;padding:18px;width:min(440px,calc(100vw - 32px));background:var(--paper);color:inherit}
+dialog::backdrop{background:#2a281f80}
+dialog form{display:grid;gap:12px}
+#toast{position:fixed;left:16px;right:16px;top:16px;z-index:3;margin:0 auto;max-width:440px;background:var(--bad);color:#fff;border-radius:12px;padding:12px 14px}
+#toast:empty{display:none}
+#say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h1:focus{outline:0}
+</style>
+</head>
+<body>
+<div id="app"><main><p class="muted" role="status">กำลังโหลด…</p></main></div>
+<dialog id="ask" aria-labelledby="askT"></dialog>
+<div id="toast" role="alert"></div>
+<div id="say" role="status"></div>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

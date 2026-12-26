@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ทดลองใช้ระบบ · sōna hair wash</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Prompt:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ECE7DE;color:#3B3A30;font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif}
+main{max-width:760px;min-height:100dvh;margin:0 auto;background:#F8F5EF;padding:24px 18px 40px;display:grid;gap:20px;align-content:start}
+.logo{font:600 38px/1 "Cormorant Garamond",serif;letter-spacing:.1em;text-align:center;margin:0}
+h2{font:600 18px Prompt,sans-serif;margin:0 0 8px}
+p{margin:0}
+.center{text-align:center}
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.go a{display:block;background:#fff;border:1.5px solid #D9D0C2;border-radius:14px;padding:14px;color:inherit;text-decoration:none}
+.go a:hover{border-color:#4F4E3D}
+.go b{display:block;font:600 17px Prompt,sans-serif}
+.go span,.muted{color:#6B6457;font-size:14.5px}
+ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.box{border:1px solid #D9D0C2;border-radius:14px;padding:14px;background:#FBF9F5;display:grid;gap:10px}
+button{font:inherit;min-height:44px;border:1.5px solid #4F4E3D;background:#fff;color:#3B3A30;border-radius:10px;padding:6px 14px;cursor:pointer}
+button.main{background:#4F4E3D;color:#fff}
+button:disabled{opacity:.5}
+#in:not([hidden]){display:contents}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.warn{background:#FFF1DC;border:1px solid #C9954C;border-radius:12px;padding:12px}
+[role=status]{min-height:26px}
+:focus-visible{outline:3px solid #34506B;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <div class="center"><p class="logo">sōna</p><h1 style="font:600 20px Prompt,sans-serif;margin:10px 0 4px">ทดลองใช้ระบบจองคิว</h1>
+    <p class="muted">ทุกเครื่องที่เปิดลิงก์นี้ใช้ร้านจำลองร้านเดียวกัน<br>กรุณาใช้ชื่อและเบอร์สมมติ ไม่ใช่ของลูกค้าจริง</p></div>
+  <div class="warn" id="bad" role="alert" hidden></div>
+  <div id="in" hidden>
+    <div class="warn" id="closed" hidden><p style="margin-bottom:8px">ตอนนี้อยู่นอกเวลาเปิดร้าน คิวของวันนี้จึงจองไม่ได้ เปิดร้านจำลองตลอดเวลาเพื่อลองต่อได้</p><button class="main" data-always="true">เปิดร้านจำลอง 24 ชั่วโมง</button></div>
+    <section><h2>เลือกหน้าที่อยากลอง</h2><div class="go">
+      <a href="book.html"><b>ลูกค้าจองคิว</b><span>เปิดบนมือถือ</span></a>
+      <a href="chat.html"><b>แชท LINE ของลูกค้า</b><span>ข้อความยืนยัน เตือนนัด และส่งสลิป</span></a>
+      <a href="counter.html?as=s62"><b>iPad สุขุมวิท 62/1</b><span>เปิดบน iPad หรือคอม</span></a>
+      <a href="counter.html?as=fi"><b>iPad แฟชั่นไอซ์แลนด์</b><span>เปิดบน iPad หรือคอม</span></a>
+      <a href="owner.html?as=owner"><b>เจ้าของร้าน</b><span>ยอดขาย เมนู พนักงาน และตั้งค่า</span></a></div></section>
+    <section class="box"><h2>ลองตามนี้จะเห็นครบทั้งระบบ</h2><ol>
+      <li>มือถือ: จองคิววันนี้ แล้วเปิดแชท LINE ดูข้อความยืนยัน</li>
+      <li>iPad สาขาเดียวกัน: เห็นคิวเข้ามา กดเริ่มบริการ เลือกช่าง</li>
+      <li>มือถือ: ในแชท LINE กด "ส่งรูปสลิป" เลือกรูปไหนก็ได้ ระบบทดลองจะนับเป็นสลิปที่ถูกต้อง</li>
+      <li>iPad: คิวปิดเอง มีเสียง และขึ้นยอดเงินโอน</li>
+      <li>เจ้าของร้าน: ดูยอดวันนี้ แล้วลองแก้ราคาหรือตารางช่าง</li></ol></section>
+    <section class="box"><h2>ตั้งค่าการทดลอง</h2>
+      <p class="muted" id="hours"></p>
+      <div class="row"><button data-always="" id="toggle"></button><button id="other">ลองเป็นลูกค้าอีกคน</button><button id="reset">เริ่มใหม่ทั้งหมด</button></div>
+      <p role="status" id="say" class="muted"></p></section>
+  </div>
+</main>
+<script src="config.js"></script>
+<script type="module">
+const { api, devToken, code, newCustomer } = window.SONA, $ = s => document.querySelector(s);
+const shop = async body => {
+  const res = await fetch(api + '/try/shop', { method: body ? 'POST' : 'GET', headers: { authorization: 'Bearer ' + devToken, ...(body && { 'content-type': 'application/json' }) }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(20000) });
+  if (!res.ok) throw new Error(res.status);
+  const { always, closed } = await res.json();
+  $('#in').hidden = false; $('#bad').hidden = true; $('#closed').hidden = !closed;
+  $('#hours').textContent = always ? 'ร้านจำลองเปิดตลอด 24 ชั่วโมง' : 'ร้านจำลองเปิดตามเวลาจริงของแต่ละสาขา';
+  $('#toggle').textContent = always ? 'กลับไปใช้เวลาเปิดร้านจริง' : 'เปิดร้านจำลอง 24 ชั่วโมง'; $('#toggle').dataset.always = !always;
+};
+const bad = e => { $('#bad').hidden = false; $('#bad').textContent = !code || e.message === '401' ? 'กรุณาเปิดจากลิงก์ทดลองที่ได้รับทั้งลิงก์ ลิงก์นี้ยังไม่มีรหัสหรือรหัสไม่ถูกต้อง' : 'เชื่อมต่อระบบไม่ได้ กรุณาลองเปิดใหม่อีกครั้ง'; };
+const run = async (button, body, done) => { button.disabled = true; try { await shop(body); $('#say').textContent = done; } catch (e) { bad(e); } button.disabled = false; };
+addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.always) run(b, { always: b.dataset.always === 'true' }, 'เปลี่ยนเวลาเปิดร้านแล้ว');
+  if (b.id === 'other') { newCustomer(); $('#say').textContent = 'เปลี่ยนแล้ว หน้าจองและแชท LINE จะเป็นลูกค้าคนใหม่'; }
+  if (b.id === 'reset' && confirm('คิว ยอดเงิน และแชททั้งหมดของทุกเครื่องจะกลับเป็นข้อมูลตัวอย่าง เริ่มใหม่ไหม')) run(b, { reset: true }, 'เริ่มใหม่แล้ว');
+});
+if (code) shop().catch(bad); else bad(new Error('401'));
+</script>
+</body>
+</html>
